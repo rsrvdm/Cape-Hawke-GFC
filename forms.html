@@ -15,7 +15,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261113">
+<link rel="stylesheet" href="css/styles.css?v=20261219">
 </head>
 <body>
 
@@ -45,7 +45,7 @@
   <div class="hero-inner" style="padding-bottom: 60px;">
     <div class="eyebrow">Club forms</div>
     <h1 style="max-width: 16ch;">Forms and downloads.</h1>
-    <p class="lede">Download the club's forms, or complete the Boat Safety Rescue Form online.</p>
+    <p class="lede">Nominate for a club competition, complete the Boat Safety Rescue Form online, or download the club's forms.</p>
   </div>
   <svg class="tideline" viewBox="0 0 1440 64" preserveAspectRatio="none" style="position:absolute; bottom:0; left:0;">
     <path data-base="M0,32 C 300,32 900,32 1440,32 L1440,64 L0,64 Z" fill="rgba(255,255,255,0.05)"></path>
@@ -56,14 +56,78 @@
   <div class="container">
     <div class="section-head"><div><div class="eyebrow">Download</div><h2>Club forms</h2></div><p>Send completed forms to <a href="mailto:secretary@capehawkegfc.com.au">secretary@capehawkegfc.com.au</a>.</p></div>
     <div class="forms-list">
-      <div class="card"><span class="tag">Word (.docx)</span><h3>Membership Application Form 2026/27</h3><p>Word document. Print, complete and email to the secretary with confirmation of payment, or post it to the PO Box. You can also apply online on the Membership page.</p><p><a class="btn btn-gold" href="assets/forms/CHGFC-Membership-Form-2026-27.docx" download>Download</a> <a class="btn btn-outline-dark" href="membership.html#apply">Apply online instead →</a></p></div>
-      <div class="card"><span class="tag">PDF</span><h3>Club Competition Nomination Form</h3><p>PDF. Skippers and team captains submit this to the secretary no later than the Tuesday before the competition weekend.</p><p><a class="btn btn-gold" href="assets/forms/CHGFC-Club-Competition-Nomination-Form.pdf" download>Download</a></p></div>
+      <div class="card"><span class="tag">Online</span><h3>Membership Application 2026/27</h3><p>Apply online on the Membership page. If you'd like a PDF copy of the form, you can request one from Dean, the club secretary, at <a href="mailto:secretary@capehawkegfc.com.au?subject=PDF%20membership%20form%20request">secretary@capehawkegfc.com.au</a>.</p><p><a class="btn btn-gold" href="membership.html#apply">Apply online →</a></p></div>
+      <div class="card"><span class="tag">Online or PDF</span><h3>Club Competition Nomination Form</h3><p>Skippers and team captains submit this to the secretary no later than the Tuesday before the competition weekend. Nominate online, or download the PDF.</p><p><a class="btn btn-gold" href="#nomination">Nominate online →</a> <a class="btn btn-outline-dark" href="assets/forms/CHGFC-Club-Competition-Nomination-Form.pdf" download>Download PDF</a></p></div>
       <div class="card"><span class="tag">Word (.docx)</span><h3>Boat Safety Rescue Form</h3><p>Word document. A printable copy of the form below. Each boat needs one on file, and you can complete it online instead.</p><p><a class="btn btn-gold" href="assets/forms/CHGFC-Boat-Safety-Rescue-Form.docx" download>Download</a> <a class="btn btn-outline-dark" href="#boat-safety">Complete online instead →</a></p></div>
       </div>
   </div>
 </section>
 
-<section class="section-white" id="boat-safety">
+<section class="section-white" id="nomination">
+  <div class="container">
+    <div class="section-head"><div><div class="eyebrow">Online form</div><h2>Club Competition Nomination Form</h2></div><p>Members wishing to compete in a Cape Hawke GFC club competition must enter with this nomination form. Boat skippers and team captains (land based) submit it no later than the Tuesday before the competition weekend. Your nomination is emailed to the club secretary.</p></div>
+    <div class="card">
+      <form id="nom-form">
+        <input type="hidden" name="access_key" value="df0476c0-bca7-45e7-892a-080580cc840f">
+        <input type="hidden" name="subject" value="Club Competition Nomination Form (website)">
+        <input type="hidden" name="from_name" value="CHGFC website">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="form-grid">
+          <div class="field full"><h3 class="form-sub">Competition</h3></div>
+          <div class="field"><label for="n-comp">Competition *</label><input type="text" id="n-comp" name="competition" required placeholder="e.g. Major Points"></div>
+          <div class="field"><label for="n-date">Competition weekend (Saturday) *</label><input type="date" id="n-date" name="competition_saturday" required></div>
+          <div class="field full"><h3 class="form-sub">Boat or team</h3></div>
+          <div class="field full"><label for="n-boat">Boat / team name *</label><input type="text" id="n-boat" name="boat_or_team_name" required></div>
+          <div class="field full"><label for="n-skip">Skipper / captain name *</label><input type="text" id="n-skip" name="skipper_or_captain_name" required autocomplete="name"></div>
+          <div class="field"><label for="n-email">Skipper / captain email *</label><input type="email" id="n-email" name="email" required autocomplete="email"></div>
+          <div class="field"><label for="n-mobile">Skipper / captain mobile</label><input type="tel" id="n-mobile" name="mobile" autocomplete="tel"></div>
+          <div class="field full"><h3 class="form-sub">Crew member 1 (skipper or captain can be listed here too)</h3></div>
+          <div class="field"><label for="n1-name">Name *</label><input type="text" id="n1-name" name="crew_1_name" required></div>
+          <div class="field" role="radiogroup" aria-labelledby="n1-mem"><span class="legend" id="n1-mem">Member of CHGFC? *</span><div class="choices"><label class="choice"><input type="radio" name="crew_1_chgfc_member" value="Yes" required> Yes</label><label class="choice"><input type="radio" name="crew_1_chgfc_member" value="No"> No</label></div></div>
+          <div class="field full"><label for="n1-club">Name of NSW GFA affiliated club (if not a CHGFC member)</label><input type="text" id="n1-club" name="crew_1_other_club"></div>
+          <div class="field" role="radiogroup" aria-labelledby="n1-sat"><span class="legend" id="n1-sat">Fishing Saturday? *</span><div class="choices"><label class="choice"><input type="radio" name="crew_1_saturday" value="Yes" required> Yes</label><label class="choice"><input type="radio" name="crew_1_saturday" value="No"> No</label></div></div>
+          <div class="field" role="radiogroup" aria-labelledby="n1-sun"><span class="legend" id="n1-sun">Fishing Sunday? *</span><div class="choices"><label class="choice"><input type="radio" name="crew_1_sunday" value="Yes" required> Yes</label><label class="choice"><input type="radio" name="crew_1_sunday" value="No"> No</label></div></div>
+          <div class="field full"><h3 class="form-sub">Crew member 2</h3></div>
+          <div class="field"><label for="n2-name">Name</label><input type="text" id="n2-name" name="crew_2_name"></div>
+          <div class="field" role="radiogroup" aria-labelledby="n2-mem"><span class="legend" id="n2-mem">Member of CHGFC?</span><div class="choices"><label class="choice"><input type="radio" name="crew_2_chgfc_member" value="Yes"> Yes</label><label class="choice"><input type="radio" name="crew_2_chgfc_member" value="No"> No</label></div></div>
+          <div class="field full"><label for="n2-club">Name of NSW GFA affiliated club (if not a CHGFC member)</label><input type="text" id="n2-club" name="crew_2_other_club"></div>
+          <div class="field" role="radiogroup" aria-labelledby="n2-sat"><span class="legend" id="n2-sat">Fishing Saturday?</span><div class="choices"><label class="choice"><input type="radio" name="crew_2_saturday" value="Yes"> Yes</label><label class="choice"><input type="radio" name="crew_2_saturday" value="No"> No</label></div></div>
+          <div class="field" role="radiogroup" aria-labelledby="n2-sun"><span class="legend" id="n2-sun">Fishing Sunday?</span><div class="choices"><label class="choice"><input type="radio" name="crew_2_sunday" value="Yes"> Yes</label><label class="choice"><input type="radio" name="crew_2_sunday" value="No"> No</label></div></div>
+          <div class="field full"><h3 class="form-sub">Crew member 3</h3></div>
+          <div class="field"><label for="n3-name">Name</label><input type="text" id="n3-name" name="crew_3_name"></div>
+          <div class="field" role="radiogroup" aria-labelledby="n3-mem"><span class="legend" id="n3-mem">Member of CHGFC?</span><div class="choices"><label class="choice"><input type="radio" name="crew_3_chgfc_member" value="Yes"> Yes</label><label class="choice"><input type="radio" name="crew_3_chgfc_member" value="No"> No</label></div></div>
+          <div class="field full"><label for="n3-club">Name of NSW GFA affiliated club (if not a CHGFC member)</label><input type="text" id="n3-club" name="crew_3_other_club"></div>
+          <div class="field" role="radiogroup" aria-labelledby="n3-sat"><span class="legend" id="n3-sat">Fishing Saturday?</span><div class="choices"><label class="choice"><input type="radio" name="crew_3_saturday" value="Yes"> Yes</label><label class="choice"><input type="radio" name="crew_3_saturday" value="No"> No</label></div></div>
+          <div class="field" role="radiogroup" aria-labelledby="n3-sun"><span class="legend" id="n3-sun">Fishing Sunday?</span><div class="choices"><label class="choice"><input type="radio" name="crew_3_sunday" value="Yes"> Yes</label><label class="choice"><input type="radio" name="crew_3_sunday" value="No"> No</label></div></div>
+          <div class="field full"><h3 class="form-sub">Crew member 4</h3></div>
+          <div class="field"><label for="n4-name">Name</label><input type="text" id="n4-name" name="crew_4_name"></div>
+          <div class="field" role="radiogroup" aria-labelledby="n4-mem"><span class="legend" id="n4-mem">Member of CHGFC?</span><div class="choices"><label class="choice"><input type="radio" name="crew_4_chgfc_member" value="Yes"> Yes</label><label class="choice"><input type="radio" name="crew_4_chgfc_member" value="No"> No</label></div></div>
+          <div class="field full"><label for="n4-club">Name of NSW GFA affiliated club (if not a CHGFC member)</label><input type="text" id="n4-club" name="crew_4_other_club"></div>
+          <div class="field" role="radiogroup" aria-labelledby="n4-sat"><span class="legend" id="n4-sat">Fishing Saturday?</span><div class="choices"><label class="choice"><input type="radio" name="crew_4_saturday" value="Yes"> Yes</label><label class="choice"><input type="radio" name="crew_4_saturday" value="No"> No</label></div></div>
+          <div class="field" role="radiogroup" aria-labelledby="n4-sun"><span class="legend" id="n4-sun">Fishing Sunday?</span><div class="choices"><label class="choice"><input type="radio" name="crew_4_sunday" value="Yes"> Yes</label><label class="choice"><input type="radio" name="crew_4_sunday" value="No"> No</label></div></div>
+          <div class="field full"><h3 class="form-sub">Crew member 5</h3></div>
+          <div class="field"><label for="n5-name">Name</label><input type="text" id="n5-name" name="crew_5_name"></div>
+          <div class="field" role="radiogroup" aria-labelledby="n5-mem"><span class="legend" id="n5-mem">Member of CHGFC?</span><div class="choices"><label class="choice"><input type="radio" name="crew_5_chgfc_member" value="Yes"> Yes</label><label class="choice"><input type="radio" name="crew_5_chgfc_member" value="No"> No</label></div></div>
+          <div class="field full"><label for="n5-club">Name of NSW GFA affiliated club (if not a CHGFC member)</label><input type="text" id="n5-club" name="crew_5_other_club"></div>
+          <div class="field" role="radiogroup" aria-labelledby="n5-sat"><span class="legend" id="n5-sat">Fishing Saturday?</span><div class="choices"><label class="choice"><input type="radio" name="crew_5_saturday" value="Yes"> Yes</label><label class="choice"><input type="radio" name="crew_5_saturday" value="No"> No</label></div></div>
+          <div class="field" role="radiogroup" aria-labelledby="n5-sun"><span class="legend" id="n5-sun">Fishing Sunday?</span><div class="choices"><label class="choice"><input type="radio" name="crew_5_sunday" value="Yes"> Yes</label><label class="choice"><input type="radio" name="crew_5_sunday" value="No"> No</label></div></div>
+          <div class="field full"><h3 class="form-sub">Crew member 6</h3></div>
+          <div class="field"><label for="n6-name">Name</label><input type="text" id="n6-name" name="crew_6_name"></div>
+          <div class="field" role="radiogroup" aria-labelledby="n6-mem"><span class="legend" id="n6-mem">Member of CHGFC?</span><div class="choices"><label class="choice"><input type="radio" name="crew_6_chgfc_member" value="Yes"> Yes</label><label class="choice"><input type="radio" name="crew_6_chgfc_member" value="No"> No</label></div></div>
+          <div class="field full"><label for="n6-club">Name of NSW GFA affiliated club (if not a CHGFC member)</label><input type="text" id="n6-club" name="crew_6_other_club"></div>
+          <div class="field" role="radiogroup" aria-labelledby="n6-sat"><span class="legend" id="n6-sat">Fishing Saturday?</span><div class="choices"><label class="choice"><input type="radio" name="crew_6_saturday" value="Yes"> Yes</label><label class="choice"><input type="radio" name="crew_6_saturday" value="No"> No</label></div></div>
+          <div class="field" role="radiogroup" aria-labelledby="n6-sun"><span class="legend" id="n6-sun">Fishing Sunday?</span><div class="choices"><label class="choice"><input type="radio" name="crew_6_sunday" value="Yes"> Yes</label><label class="choice"><input type="radio" name="crew_6_sunday" value="No"> No</label></div></div>
+          <div class="field full"><label for="n-notes">Anything else the secretary should know</label><textarea id="n-notes" name="notes" rows="3"></textarea></div>
+        </div>
+        <p class="form-note">More than six crew? Add the extra names in the box above, or email the secretary.</p>
+        <button type="submit" class="btn btn-gold">Submit nomination</button>
+        <div class="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section-sand" id="boat-safety">
   <div class="container">
     <div class="section-head"><div><div class="eyebrow">Online form</div><h2>Boat Safety Rescue Form</h2></div><p>All fields are required. Your answers are emailed to the club secretary.</p></div>
     <div class="card">
@@ -178,6 +242,6 @@
     </div>
   </div>
 </footer>
-<script src="js/main.js?v=20261017"></script>
+<script src="js/main.js?v=20261219"></script>
 </body>
 </html>

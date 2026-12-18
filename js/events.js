@@ -1,5 +1,6 @@
 // Cape Hawke GFC — season calendar (July 2026 to June 2027)
 // To change a date, edit the list below. Format: 'date|time|category|title|end date (optional)'.
+// Times are not shown on the site, so leave the time field empty.
 (function () {
   const CATS = {
     meeting: { label: 'Club meeting', cls: 'c-meeting' },
@@ -11,21 +12,21 @@
     social: { label: 'Social', cls: 'c-social' }
   };
   const RAW = [
-    '2026-07-03|1800|points|Brief', '2026-07-04|0800 - 1600|points|Major Points', '2026-07-05|0800 - 1500|points|Major Points', '2026-07-16|1730|meeting|Committee Meeting',
-    '2026-08-07|1800|points|Brief', '2026-08-08|0700 - 1600|points|Major Points', '2026-08-09|0700 - 1600|points|Major Points & BBQ', '2026-08-13|1730|meeting|Committee Meeting',
-    '2026-09-05|0700 - 1700|nz|Northern Zone (NS)', '2026-09-06|0700 - 1700|nz|Northern Zone (NS)', '2026-09-10|1730|meeting|General Meeting',
-    '2026-09-11|1800|tournament|Brief', '2026-09-12|0700 - 1700|tournament|Major Points', '2026-09-13|0700 - 1700|tournament|Major Points, BBQ & Presentation',
-    '2026-10-02|1800|pointsnz|Brief', '2026-10-03|0700 - 1700|pointsnz|Major Points', '2026-10-04|0700 - 1700|pointsnz|Major Points & BBQ', '2026-10-15|1730|meeting|Committee Meeting',
-    '2026-11-06|1800|pointsnz|Brief', '2026-11-07|0700 - 1700|pointsnz|Major Points', '2026-11-08|0700 - 1700|pointsnz|Major Points & BBQ', '2026-11-12|1730|meeting|Committee Meeting',
-    '2026-12-03|1730|meeting|General Meeting', '2026-12-05|1200|social|Christmas Party', '2026-12-05|0700 - 1700|nz|Northern Zone (NS)', '2026-12-06|0700 - 1700|nz|Northern Zone (NS)',
-    '2026-12-11|1800|tournament|Brief', '2026-12-12|0700 - 1700|tournament|Major Points', '2026-12-13|0700 - 1700|tournament|Major Points, BBQ & Presentation',
-    '2027-01-02|0700 - 1700|nz|Northern Zone (NS)', '2027-01-03|0700 - 1700|nz|Northern Zone (NS)', '2027-01-07||other|Port Macquarie Golden Lure Tournament|2027-01-16',
-    '2027-01-21|1730|meeting|Committee Meeting', '2027-01-28||other|Coffs Harbour Hot Current Tournament|2027-01-31', '2027-01-29|1800|points|Brief', '2027-01-30|0700 - 1700|points|Major Points', '2027-01-31|0700 - 1700|points|Major Points & BBQ',
-    '2027-02-06|0700 - 1700|nz|Northern Zone (NS)', '2027-02-07|0700 - 1700|nz|Northern Zone (NS)', '2027-02-18|1730|meeting|Committee Meeting', '2027-02-18||other|Club Fishing Billfish Shoot Out|2027-02-21', '2027-02-19|0700 - 1700|pointsnz|Major Points (NS)', '2027-02-20|0700 - 1700|pointsnz|Major Points (NS)',
-    '2027-03-06|0700 - 1700|nz|Northern Zone (NS)', '2027-03-07|0700 - 1700|nz|Northern Zone (NS)', '2027-03-12|1800|tournament|Brief', '2027-03-13|0700 - 1700|tournament|Major Points', '2027-03-14|0700 - 1700|tournament|Major Points, BBQ & Presentation', '2027-03-18|1730|meeting|General Meeting',
-    '2027-04-03|0700 - 1700|nz|Northern Zone (NS)', '2027-04-04|0700 - 1700|nz|Northern Zone (NS)', '2027-04-09|1800|tournament|Brief', '2027-04-10|0700 - 1700|tournament|Major Points', '2027-04-11|0700 - 1700|tournament|Major Points, BBQ & Presentation', '2027-04-15|1730|meeting|Committee Meeting',
-    '2027-05-01|0700 - 1700|nz|Northern Zone (NS)', '2027-05-02|0700 - 1700|nz|Northern Zone (NS)', '2027-05-07|1800|points|Brief', '2027-05-08|0700 - 1700|points|Major Points', '2027-05-09|0700 - 1700|points|Major Points & BBQ', '2027-05-13|1730|meeting|Committee Meeting',
-    '2027-06-04|1800|points|Brief', '2027-06-05|0700 - 1700|points|Major Points', '2027-06-06|0700 - 1700|points|Major Points & BBQ', '2027-06-10|1800|meeting|Annual General Meeting', '2027-06-17|1730|meeting|Committee Meeting'
+    '2026-07-03||points|Brief', '2026-07-04||points|Major Points', '2026-07-05||points|Major Points', '2026-07-16||meeting|Committee Meeting',
+    '2026-08-07||points|Brief', '2026-08-08||points|Major Points', '2026-08-09||points|Major Points & BBQ', '2026-08-13||meeting|Committee Meeting',
+    '2026-09-05||nz|Northern Zone (NS)', '2026-09-06||nz|Northern Zone (NS)', '2026-09-10||meeting|General Meeting',
+    '2026-09-11||tournament|Brief', '2026-09-12||tournament|Major Points', '2026-09-13||tournament|Major Points, BBQ & Presentation',
+    '2026-10-02||pointsnz|Brief', '2026-10-03||pointsnz|Major Points', '2026-10-04||pointsnz|Major Points & BBQ', '2026-10-15||meeting|Committee Meeting',
+    '2026-11-06||pointsnz|Brief', '2026-11-07||pointsnz|Major Points', '2026-11-08||pointsnz|Major Points & BBQ', '2026-11-12||meeting|Committee Meeting',
+    '2026-12-03||meeting|General Meeting', '2026-12-05||social|Christmas Party', '2026-12-05||nz|Northern Zone (NS)', '2026-12-06||nz|Northern Zone (NS)',
+    '2026-12-11||tournament|Brief', '2026-12-12||tournament|Major Points', '2026-12-13||tournament|Major Points, BBQ & Presentation',
+    '2027-01-02||nz|Northern Zone (NS)', '2027-01-03||nz|Northern Zone (NS)', '2027-01-07||other|Port Macquarie Golden Lure Tournament|2027-01-16',
+    '2027-01-21||meeting|Committee Meeting', '2027-01-28||other|Coffs Harbour Hot Current Tournament|2027-01-31', '2027-01-29||points|Brief', '2027-01-30||points|Major Points', '2027-01-31||points|Major Points & BBQ',
+    '2027-02-06||nz|Northern Zone (NS)', '2027-02-07||nz|Northern Zone (NS)', '2027-02-18||meeting|Committee Meeting', '2027-02-18||other|Club Fishing Billfish Shoot Out|2027-02-21', '2027-02-19||pointsnz|Major Points (NS)', '2027-02-20||pointsnz|Major Points (NS)',
+    '2027-03-06||nz|Northern Zone (NS)', '2027-03-07||nz|Northern Zone (NS)', '2027-03-12||tournament|Brief', '2027-03-13||tournament|Major Points', '2027-03-14||tournament|Major Points, BBQ & Presentation', '2027-03-18||meeting|General Meeting',
+    '2027-04-03||nz|Northern Zone (NS)', '2027-04-04||nz|Northern Zone (NS)', '2027-04-09||tournament|Brief', '2027-04-10||tournament|Major Points', '2027-04-11||tournament|Major Points, BBQ & Presentation', '2027-04-15||meeting|Committee Meeting',
+    '2027-05-01||nz|Northern Zone (NS)', '2027-05-02||nz|Northern Zone (NS)', '2027-05-07||points|Brief', '2027-05-08||points|Major Points', '2027-05-09||points|Major Points & BBQ', '2027-05-13||meeting|Committee Meeting',
+    '2027-06-04||points|Brief', '2027-06-05||points|Major Points', '2027-06-06||points|Major Points & BBQ', '2027-06-10||meeting|Annual General Meeting', '2027-06-17||meeting|Committee Meeting'
   ];
   const TBC = [];
 
@@ -33,7 +34,6 @@
   const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const d = (s) => { const [y, m, dd] = s.split('-').map(Number); return new Date(y, m - 1, dd); };
   const ordinal = (n) => n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th');
-  const fmtTime = (t) => (t ? t.replace(/(\d{4})/g, '$1h') : '');
   const todayStr = () => { const n = new Date(); return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); };
 
   const events = RAW.map((r) => { const p = r.split('|'); return { date: p[0], time: p[1], cat: p[2], title: p[3], end: p[4] || '' }; });
@@ -69,7 +69,7 @@
           r.append(dayCell);
           const w = el('span', 'cal-what'); w.append(el('strong', '', e.title));
           if (e.note) w.append(el('em', '', e.note));
-          r.append(w, el('span', 'cal-time', fmtTime(e.time)));
+          r.append(w);
           box.append(r);
         });
         list.append(box);
@@ -102,7 +102,7 @@
           ? ordinal(a.getDate()) + ' to ' + ordinal(b.getDate()) + ' ' + MONTHS[a.getMonth()]
           : ordinal(a.getDate()) + ' ' + MONTHS[a.getMonth()].slice(0, 3) + ' to ' + ordinal(b.getDate()) + ' ' + MONTHS[b.getMonth()].slice(0, 3);
       } else { when = dayLabel(e) + ' ' + MONTHS[d(e.date).getMonth()]; }
-      nx.querySelector('p').textContent = when + (e.time ? ', ' + fmtTime(e.time) : '') + '. ' + CATS[e.cat].label + '.';
+      nx.querySelector('p').textContent = when + '. ' + CATS[e.cat].label + '.';
     }
   }
 })();

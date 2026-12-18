@@ -33,8 +33,9 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Membership application: sent to the club secretary through Web3Forms
-  document.querySelectorAll('#join-form, #boat-form, #boat-form-m').forEach((join) => {
+  document.querySelectorAll('#join-form, #boat-form, #boat-form-m, #nom-form').forEach((join) => {
     const isBoat = join.id.indexOf('boat-form') === 0;
+    const isNom = join.id === 'nom-form';
     join.addEventListener('submit', async (e) => {
       e.preventDefault();
       const status = join.querySelector('.form-status');
@@ -60,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         const json = await res.json();
         if (!json.success) throw new Error(json.message || 'failed');
-        show(isBoat ? 'Thanks! Your Boat Safety Rescue Form has been sent to the club secretary.' : 'Thanks! Your application has been sent to the club secretary.', true);
+        show(isNom ? 'Thanks! Your nomination has been sent to the club secretary.' : isBoat ? 'Thanks! Your Boat Safety Rescue Form has been sent to the club secretary.' : 'Thanks! Your application has been sent to the club secretary.', true);
         join.reset();
       } catch (err) {
         show('Sorry, something went wrong. Please email your details to secretary@capehawkegfc.com.au.', false);
